@@ -1,0 +1,249 @@
+
+import streamlit as st
+
+# ---------------- PAGE CONFIG ----------------
+st.set_page_config(
+    page_title="StudentIQ | Performance Predictor",
+    page_icon="🎓",
+    layout="wide"
+)
+
+# ---------------- CUSTOM CSS ----------------
+st.markdown("""
+<style>
+.stApp {
+    background: #0b1224;
+    color: #f4f7ff;
+}
+
+.block-container {
+    padding: 2rem 3rem;
+    max-width: 1250px;
+}
+
+h1, h2, h3 {
+    color: #f4f7ff !important;
+}
+
+p, label {
+    color: #aab8d0;
+}
+
+.hero {
+    background: linear-gradient(110deg, #172c50, #14223d);
+    padding: 28px;
+    border-radius: 18px;
+    border: 1px solid #29416a;
+    margin-bottom: 25px;
+}
+
+.hero p {
+    font-size: 14px;
+}
+
+.card {
+    background: #111d35;
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid #263858;
+    min-height: 180px;
+}
+
+.result {
+    background: #162541;
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid #35517e;
+    text-align: center;
+}
+
+.score {
+    font-size: 45px;
+    font-weight: bold;
+    color: #78a1ff;
+}
+
+div.stButton > button {
+    background: linear-gradient(100deg, #4e7ff2, #4773dc);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-weight: bold;
+    width: 100%;
+}
+
+div.stButton > button:hover {
+    background: #6492ff;
+    color: white;
+}
+
+[data-testid="stMetric"] {
+    background: #111d35;
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px solid #263858;
+}
+
+footer {
+    visibility: hidden;
+}
+</style>
+""", unsafe_allow_html=True)
+
+
+# ---------------- SIDEBAR ----------------
+with st.sidebar:
+    st.title("🎓 StudentIQ")
+    st.divider()
+
+    st.markdown("### WORKSPACE")
+    st.markdown("▦ Overview")
+    st.markdown("⌁ Predictor")
+    st.markdown("ⓘ About Model")
+
+    st.divider()
+    st.caption(
+        "Learning insight: Small and "
+        "consistent study habits matter!"
+    )
+
+
+# ---------------- HEADER ----------------
+st.markdown(
+    "<p style='color:#78a1ff;letter-spacing:2px;'>"
+    "ACADEMIC ANALYTICS</p>",
+    unsafe_allow_html=True
+)
+
+st.title("Student Performance Predictor")
+
+st.write(
+    "A smarter way to explore your academic progress."
+)
+
+# ---------------- HERO SECTION ----------------
+st.markdown("""
+<div class="hero">
+    <h2>Turn your study habits into insights.</h2>
+    <p>
+    Explore how daily study hours and previous exam
+    marks relate to your estimated final score.
+    </p>
+    <span style="color:#9fc0ff;">
+        ✦ MACHINE LEARNING PROJECT DEMO
+    </span>
+</div>
+""", unsafe_allow_html=True)
+
+
+# ---------------- INPUT SECTION ----------------
+left, right = st.columns([1.15, 0.85], gap="large")
+
+with left:
+
+    st.markdown('<div class="card">', unsafe_allow_html=True)
+
+    st.subheader("📝 Enter Your Details")
+
+    st.caption("Adjust the values to explore a prediction.")
+
+    study_hours = st.slider(
+        "Daily Study Hours",
+        min_value=0.0,
+        max_value=24.0,
+        value=5.0,
+        step=0.5
+    )
+
+    previous_marks = st.slider(
+        "Previous Exam Marks",
+        min_value=0,
+        max_value=100,
+        value=65
+    )
+
+    predict = st.button(
+        "🔮 Explore Sample Prediction",
+        use_container_width=True
+    )
+
+    st.markdown('</div>', unsafe_allow_html=True)
+
+
+# ---------------- RESULT SECTION ----------------
+with right:
+
+    st.markdown('<div class="card">', unsafe_allow_html=True)
+
+    st.subheader("📊 Your Prediction")
+
+    st.caption("Illustrative sample score")
+
+    if predict:
+        # Demonstration formula only
+        prediction = (
+            previous_marks * 0.72
+            + study_hours * 2.5
+        )
+
+        prediction = max(0, min(100, prediction))
+
+        st.markdown(
+            f'<div class="score">{prediction:.2f}</div>',
+            unsafe_allow_html=True
+        )
+
+        st.write("Predicted Final Marks / 100")
+
+        if prediction >= 75:
+            st.success("🌟 Good Performance")
+        elif prediction >= 50:
+            st.warning("📚 Average Performance")
+        else:
+            st.error("💪 Needs Improvement")
+
+    else:
+        st.info("Enter your details and click Predict.")
+
+    st.markdown('</div>', unsafe_allow_html=True)
+
+
+# ---------------- SUMMARY METRICS ----------------
+st.divider()
+st.subheader("📈 Academic Overview")
+
+col1, col2, col3 = st.columns(3)
+
+with col1:
+    st.metric(
+        "Daily Study Hours",
+        f"{study_hours:.1f} hrs"
+    )
+
+with col2:
+    st.metric(
+        "Previous Exam Score",
+        f"{previous_marks}/100"
+    )
+
+with col3:
+    st.metric(
+        "Model Concept",
+        "Linear Regression"
+    )
+
+
+# ---------------- FOOTER ----------------
+st.divider()
+
+st.caption(
+    "Built with Python, Streamlit, Pandas "
+    "and Scikit-learn | StudentIQ Project"
+)
+
+st.caption(
+    "Note: This is a UI demonstration. "
+    "Predictions are illustrative and not generated "
+    "by a trained machine learning model."
+)
